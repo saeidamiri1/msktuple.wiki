@@ -29,4 +29,41 @@ Mouse| J01420.1| 16295|Rat| AC\_000022.2|16300|
 Sumatran Orangutan| NC\_002083.1 |   16499|
 
 
+We implemented and released a new library {\sf faktuple} that provides access to several alignment-free method in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The {\sf faktuple} library is packed under R 3.3.2, so it will be compatible with R 3.3.2 (or later versions), the source code is provided on GitHub  \footnote{\url{https://github.com/saeidamiri1/faktuple/}}. To install on MAC and Win, download faktuple.tgz and faktuple.zip, respectively.  MAC OS installations can be installed directly from GitHub.
+
+\begin{verbatim}
+install.packages("https://github.com/saeidamiri1/faktuple/blob/master/
+lktuple.tgz?raw=true", repos = NULL, type="source")
+library('faktuple')
+\end{verbatim} 
+
+Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, statistical, modeling and optimization calculations:
+ ```{r, echo = TRUE}
+library('seqinr')
+library('MASS')
+library('stats')
+ ```
+Read the data and save the data as a list, 
+
+ ```{r, echo = TRUE}
+XDATA0<-list()
+XDATA0[[1]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Ape.fasta')
+XDATA0[[2]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Baboon.fasta')
+XDATA0[[3]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Commonchimpanzee.fasta')
+XDATA0[[4]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Gibbon.fasta')
+XDATA0[[5]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Gorilla.fasta')
+XDATA0[[6]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Human.fasta')
+XDATA0[[7]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Mouse.fasta')
+XDATA0[[8]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Rat.fasta')
+XDATA0[[9]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+Mitochondrial/Sumatranorangutan.fasta')
+ ```
 

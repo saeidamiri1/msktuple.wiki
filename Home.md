@@ -162,7 +162,7 @@ At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented.
 dis<-dktuple(XDATA,ell=3, method='lktuple')
 ```
 
-Dendrogram plots can be generated with the following script, see Figure \ref{fig1}, 
+Dendrogram plots can be generated with the following script, 
 
  ```{r, echo = TRUE}
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
@@ -170,6 +170,8 @@ cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human',
 'Mouse','Rat','SuOrangutan')
 plot(hc,label=cluslab)
  ```
+ The result is presented in the following figure
+ <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/fig1.jpeg" alt="">
 
 To speed-up the process, one can access more cores to run the calculations. This script illustrates how to utilize multiple cores: 
 
@@ -183,13 +185,16 @@ hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab)
  ```
 
-The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`, see Figure \ref{fig2},
+The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
 dis<-Edktuple(XDAT,Rell=c(2,3),Ncores=no_cores,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab)
  ```
+
+The result is presented in the following figure
+ <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/fig2.jpeg" alt="">
  
  
  

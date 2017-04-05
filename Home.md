@@ -107,10 +107,13 @@ library('stats')
  ```
  
 
+
+
+
 ## Dataset-mitochondrial
 
-
-To validate the proposed methods and computational platform, we consider the Mitochondrial genome sequences of  different mammalian species are considered that were downloaded from NCBI, see Table  \ref{Mitochondrial} for details. Such data might be appropriate to test and validate the proposed methods, because the Mitochondrial DNA is  highly conserved and has a rapid mutation rate, which makes it useful for examining transorganismic evolutionary relationships, see \cite{brown1982mitochondrial}. Sequence downloaded from NCBI are provided in the  standard `fasta` format, e.g.,  ` mam9.fasta`  https://github.com/saeidamiri1/faktuple/tree/Mitochondrial.
+To explain the proposed methods and computational platform, we consider the Mitochondrial genome sequences of  different mammalian species are considered that were downloaded from NCBI, see  the table  in the below for details. Such data might be appropriate to test and validate the proposed methods, because the Mitochondrial DNA is  highly conserved and has a rapid mutation rate, which makes it useful for examining transorganismic evolutionary relationships, see Brown et al.
+ (1982). Sequence downloaded from NCBI are provided in the  standard `fasta` format, e.g.,  ` mam9.fasta`  https://github.com/saeidamiri1/faktuple/tree/Mitochondrial.
 
 
 | Species        | GenBank         | Length  |
@@ -202,6 +205,8 @@ The result is presented in the following figure
  
  
 ### Reference: 
+Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
+
  Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
 Journal of Theoretical Biology, 407, 318-327 
 Amiri, S., Clarke, B., \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. To appear in Journal of Computational and Graphics Statistics. 

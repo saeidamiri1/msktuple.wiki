@@ -2,10 +2,9 @@
 
 
 
-The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Some alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures \cite{amiri2016comparison}. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
+The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
 
 Since these bases are not randomly distributed, it is natural to count the number of K-letter words (k-tuple) or any possible patterns that a pair of sequences have in common. Most alignment-free methods are based on word-counting, which considers the frequency of joint neighboring words without any correction of their locations in the sequence. Our approach is based on tracking the position of nucleotides in sequence and using the underlying distribution of data to recognize homologous genomic sequences.
-
 
 
 
@@ -16,13 +15,14 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 [L1]:http://chart.apis.google.com/chart?cht=tx&chl={L_1}
 [L2]:http://chart.apis.google.com/chart?cht=tx&chl={L_2}
 
-##Alignment-Free Sequence Analysis via K-tuple
- Consider two sequences, ![S1] and ![S2], with different lengths, ![L1] and ![L1], that can be represented
+## Alignment-Free Sequence Analysis via K-tuple
+ Consider two sequences, ![S1] and ![S2], with different lengths, ![L1] and ![L2], that can be represented
  
  [f1]: http://chart.apis.google.com/chart?cht=tx&chl={S_1=s_{11}\ldots%20s_{1L_1}}
  [f2]: http://chart.apis.google.com/chart?cht=tx&chl={S_2=%20s_{21}%20\ldots%20s_{2L_2}}
 
 ![f1]
+
 ![f2]
 
 [f3]:http://chart.apis.google.com/chart?cht=tx&chl={{s_{1i},s_{2j}}\in%20\{ATCG\}}
@@ -33,17 +33,17 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 
 
 
-where ![f3], ![f4], where ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For $n$ sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the $n$ sequences. Note the distances that will discussed the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
+where ![f3], ![f4], where ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the n sequences. Note the distances that will discuss the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
 
 The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired distance measures).  By using a dissimilarity matrix and a distance matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
 
-The output of this algorithm is a dendrogram, which provides a way to explore the resulting hierarchical classification. In order to achieve a hierarchical clustering, linkage-based algorithms (average linkage) are used; see \cite{amiri2015general}.  
+The output of this algorithm is a dendrogram, which provides a way to explore the resulting hierarchical classification. In order to achieve a hierarchical clustering, linkage-based algorithms (average linkage) are used
 
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl={p_{S_1i}}
 
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl={p_{S_2i}}
 
-Let ![f7] and ![f8], $i=1,\ldots,4$ be the relative frequency of A, T, C and G in the sequences ![S1] and ![S2], respectively. The distance between two sequences can be calculated via the Euclidean distance:
+Let ![f7] and ![f8], i=1,...,4 be the relative frequency of A, T, C and G in the sequences ![S1] and ![S2], respectively. The distance between two sequences can be calculated via the Euclidean distance:
 
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=%20\sum_{i=1}^4%20(p_{S_1i}-p_{S_2i})^2.}
 
@@ -84,16 +84,19 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 [f19]:http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=%20\frac{1}{\mathfrak{L}}\sum_{i=1}^{\mathfrak{L}}%20\big(p_{S_1i}-p_{S_2i}\big%20)^2.}
  ![f19]
 
-## Intall msktuple
+## Install msktuple
 
-We implemented and released a new library ` faktuple ` that provides access to several alignment-free method in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The ` faktuple` library is packed under R 3.3.3, so it will be compatible with R 3.3.3 (or later versions), it is available on CRANE. The source code is  also provided on GitHub  https://github.com/saeidamiri1/faktuple/. To install on MAC and Win, download faktuple.tgz and faktuple.zip, respectively.  MAC OS installations can be installed directly from GitHub.
+We implemented and released a new library `msktuple` that provides access to several alignment-free methods in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The ` msktuple` library is packed under R 3.3.3, so it will be compatible with R 3.3.3 (or later versions), it is available on CRANE. 
+ ```{r, echo = TRUE}
+install.packages("msktuple")
+``` 
+
+The source code is  also provided on GitHub  https://github.com/saeidamiri1/msktuple/. To install on MAC and Win, download faktuple.tgz and faktuple.zip, respectively.  MAC OS installations can be installed directly from GitHub.
 
  ```{r, echo = TRUE}
 install.packages("https://github.com/saeidamiri1/faktuple/blob/master/
-lktuple.tgz?raw=true", repos = NULL, type="source")
-
+msktuple.tgz?raw=true", repos = NULL, type="source")
 ``` 
-
 
 Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, statistical, modeling and optimization calculations:
  ```{r, echo = TRUE}

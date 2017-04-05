@@ -124,38 +124,39 @@ To explain the proposed methods and computational platform, we consider the Mito
 |Gibbon|X99256 .1|                16472|
 |Gorilla|D38114.1|16364|
 |Human | V00662.1|                16569|
-|Mouse| J01420.1| 16295|Rat| AC\_000022.2|16300|
+|Mouse| J01420.1| 16295|
+|Rat| AC\_000022.2|16300|
 |Sumatran Orangutan| NC\_002083.1 |   16499|
-
 
 
 Read the data and save the data as a list, 
 
  ```{r, echo = TRUE}
 XDATA0<-list()
-XDATA0[[1]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[1]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Ape.fasta')
-XDATA0[[2]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[2]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Baboon.fasta')
-XDATA0[[3]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[3]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Commonchimpanzee.fasta')
-XDATA0[[4]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[4]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Gibbon.fasta')
-XDATA0[[5]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[5]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Gorilla.fasta')
-XDATA0[[6]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[6]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Human.fasta')
-XDATA0[[7]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[7]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Mouse.fasta')
-XDATA0[[8]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[8]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Rat.fasta')
-XDATA0[[9]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/faktuple/
+XDATA0[[9]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/
 Mitochondrial/Sumatranorangutan.fasta')
  ```
 
-If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  \texttt{mamma9.fasta}, and stored in GitHub. Data files can be imported using the following code:
+If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mamma9.fasta', and stored in GitHub. Data files can be imported using the following code:
+
  ```{r, echo = TRUE}
-XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1//faktuple/Mitochondrial/mamm9.fasta')
+XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mamm9.fasta')
  ```
 
 R works faster with numeric value and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 
@@ -176,6 +177,7 @@ cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human',
 'Mouse','Rat','SuOrangutan')
 plot(hc,label=cluslab)
  ```
+
  The result is presented in the following figure
  <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/fig1.jpeg" alt="">
 

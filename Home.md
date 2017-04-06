@@ -51,13 +51,13 @@ Let ![f7] and ![f8], i=1,...,4 be the relative frequency of A, T, C and G in the
 
 [ell]: http://chart.apis.google.com/chart?cht=tx&chl={\ell}
 [f10]: http://chart.apis.google.com/chart?cht=tx&chl={4^\ell}
-[f11]:http://chart.apis.google.com/chart?cht=tx&chl={S_1[i,i+\ell-1]}
+[f11]:http://chart.apis.google.com/chart?cht=tx&chl={S_1[i,i%28x%29%2B\ell-1]}
 
 Instead of using single nucleotides, one may consider a short word length ![ell] and map each sub-sequence of length ![L1], length of ![S1] into vectors of length ![ell] to assess the similarity of sequences, which is referred to as k-tuple. For the k-tuple with 2 sliding windows, there are 4^2 situations, i.e., {AA,AT,...,GG}; and for ![ell] sliding windows, there are ![f10] situations. Let's define a string of size ![ell] at the location i as ![f11]. Then all possible (or interesting) k-tuples are defined by:
 
 [f12]:http://chart.apis.google.com/chart?cht=tx&chl={\mathcal{K}^\ell%20=%20\{\mathcal{K}_1,\ldots,\mathcal{K}_{\mathfrak{L}}%20\}}
  [f13]:http://chart.apis.google.com/chart?cht=tx&chl={\mathfrak{L}=4^\ell}
- [f14]:http://chart.apis.google.com/chart?cht=tx&chl={\nu_i=\{%20j:%20S_1[j\ldots%20j+\ell-1]=\mathcal{K}_i\},~%20~~~i\in%20\{1,\ldots,\mathfrak{L}\}}
+ [f14]:http://chart.apis.google.com/chart?cht=tx&chl={\nu_i=\{%20j:%20S_1[j\ldots%20j%28x%29%2B\ell-1]=\mathcal{K}_i\},~%20~~~i\in%20\{1,\ldots,\mathfrak{L}\}}
  
  [f15]:http://chart.apis.google.com/chart?cht=tx&chl={\upsilon_i=%20\mid%20\nu_i%20\mid}
  

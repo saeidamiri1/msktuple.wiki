@@ -204,3 +204,5 @@ Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA
 Journal of Theoretical Biology, 407, 318-327 
 Amiri, S., Clarke, B., \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. To appear in Journal of Computational and Graphics Statistics. 
 
+Xu, Z., \& Hao, B. (2009). CV-Tree update: a newly designed phylogenetic study platform using composition vectors and whole genomes. Nucleic acids research, 37(suppl 2), W174-W178.
+

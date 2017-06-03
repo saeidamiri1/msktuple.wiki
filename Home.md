@@ -1,7 +1,6 @@
 # msktuple: A R library to run Multiple Sequence Free- Alignment via k-tuple
 
 
-
 The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
 
 Since these bases are not randomly distributed, it is natural to count the number of K-letter words (k-tuple) or any possible patterns that a pair of sequences have in common. Most alignment-free methods are based on word-counting, which considers the frequency of joint neighboring words without any correction of their locations in the sequence. Our approach is based on tracking the position of nucleotides in sequence and using the underlying distribution of data to recognize homologous genomic sequences.
@@ -202,7 +201,9 @@ Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA
 
  Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
 Journal of Theoretical Biology, 407, 318-327 
-Amiri, S., Clarke, B., \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. To appear in Journal of Computational and Graphics Statistics. 
+
+Amiri, S., Clarke, B, \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. 
+Journal of Computational and Graphical Statistics. Doi: 10.1080/10618600.2017.1305278
 
 Xu, Z., \& Hao, B. (2009). CV-Tree update: a newly designed phylogenetic study platform using composition vectors and whole genomes. Nucleic acids research, 37(suppl 2), W174-W178.
 

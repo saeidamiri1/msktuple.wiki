@@ -5,7 +5,6 @@ The traditional methods for comparing biological sequences are mostly based on a
 
 Since these bases are not randomly distributed, it is natural to count the number of K-letter words (k-tuple) or any possible patterns that a pair of sequences have in common. Most alignment-free methods are based on word-counting, which considers the frequency of joint neighboring words without any correction of their locations in the sequence. Our approach is based on tracking the position of nucleotides in sequence and using the underlying distribution of data to recognize homologous genomic sequences.
 
-
 [S1]:http://chart.apis.google.com/chart?cht=tx&chl={S_1}
 [S2]:http://chart.apis.google.com/chart?cht=tx&chl={S_2}
 [L1]:http://chart.apis.google.com/chart?cht=tx&chl={L_1}

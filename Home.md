@@ -86,7 +86,7 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 
 ## Install msktuple
 
-We implemented and released a new library `msktuple` that provides access to several alignment-free methods in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The ` msktuple` library is packed under R 3.3.3, so it will be compatible with R 3.3.3 (or later versions), it is available on CRANE. 
+ We implemented and released a new library `msktuple` that provides access to several alignment-free methods in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The ` msktuple` library is packed under R 3.3.3, so it will be compatible with R 3.3.3 (or later versions), it is available on CRANE. 
  ```{r, echo = TRUE}
 install.packages("msktuple")
 ``` 
@@ -130,7 +130,7 @@ To explain the proposed methods and computational platform, we consider the Mito
 
 
 Read the data and save the data as a list, 
-
+## ## 
  ```{r, echo = TRUE}
 XDATA0<-list()
 XDATA0[[1]]<-  read.GenBank("NC_002764.1",as.character = TRUE)[1]

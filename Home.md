@@ -157,7 +157,7 @@ Dendrogram plots can be generated with the following script,
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human', 'SuOrangutan',
            'Mouse','Rat')
-plot(hc,label=cluslab)
+plot(hc,label=cluslab, xlab="",sub="")
  ```
 
  The result is presented in the following figure
@@ -172,7 +172,7 @@ library(parallel)
 no_cores <- detectCores() - 1
 dis1<-dktuple(XDATA,ell=3,Ncores=no_cores)
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
-plot(hc1,label=cluslab)
+plot(hc1,label=cluslab, xlab="",sub="")
  ```
 
 The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`

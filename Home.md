@@ -114,9 +114,9 @@ To explain the proposed methods and computational platform, we consider the Mito
 |Gibbon|X99256 .1|                16472|
 |Gorilla|D38114.1|16364|
 |Human | V00662.1|                16569|
+|Sumatran Orangutan| NC\_002083.1 |   16499|
 |Mouse| J01420.1| 16295|
 |Rat| AC\_000022.2|16300|
-|Sumatran Orangutan| NC\_002083.1 |   16499|
 
 
 Read the data and save the data as a list, 
@@ -129,22 +129,23 @@ XDATA0[[3]] <- read.GenBank("D38113.1",as.character = TRUE)[1]
 XDATA0[[4]] <- read.GenBank("X99256.1",as.character = TRUE)[1]
 XDATA0[[5]] <- read.GenBank("D38114.1",as.character = TRUE)[1]
 XDATA0[[6]] <- read.GenBank("V00662.12",as.character = TRUE)[1]
-XDATA0[[7]] <- read.GenBank("J01420.1",as.character = TRUE)[1]
-XDATA0[[8]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
-XDATA0[[9]] <- read.GenBank("NC_002083.1",as.character = TRUE)[1]
+XDATA0[[7]] <- read.GenBank("NC_002083.1",as.character = TRUE)[1]
+XDATA0[[8]] <- read.GenBank("J01420.1",as.character = TRUE)[1]
+XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
+
  ```
 
 If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mamma9.fasta', and stored in GitHub. Data files can be imported using the following code:
 
  ```{r, echo = TRUE}
-XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mamm9.fasta')
+?????XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mamm9.fasta')
  ```
 
 R works faster with numeric value and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 
  ```{r, echo = TRUE}
 XDATA<-AllCtoN(XDATA0)
 ```
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```rktuple```, ```rhoktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the ```dissimilarity``` using lktuple with ```\ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```rktuple```, ```rhoktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the ```dissimilarity``` using lktuple with ```ell=3```
 
  ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
@@ -154,13 +155,13 @@ Dendrogram plots can be generated with the following script,
 
  ```{r, echo = TRUE}
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
-cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human',
-'Mouse','Rat','SuOrangutan')
+cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human', 'SuOrangutan',
+           'Mouse','Rat')
 plot(hc,label=cluslab)
  ```
 
  The result is presented in the following figure
- <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/fig1.jpeg" alt="">
+ <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/original.jpeg" alt="">
 
 To speed-up the process, one can access more cores to run the calculations. This script illustrates how to utilize multiple cores: 
 
@@ -169,7 +170,7 @@ library(foreach)
 library(doParallel)
 library(parallel)
 no_cores <- detectCores() - 1
-dis1<-dktuple(XDATA,ell=3,no_cores)
+dis1<-dktuple(XDATA,ell=3,Ncores=no_cores)
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab)
  ```
@@ -177,14 +178,13 @@ plot(hc1,label=cluslab)
 The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
-dis<-Edktuple(XDAT,Rell=c(2,3),Ncores=no_cores,method="lktuple")
+dis<-Edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab)
  ```
 
 The result is presented in the following figure
- <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/fig2.jpeg" alt="">
- 
+ <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/ens.jpeg" alt="">
  
  
 ### Reference: 
@@ -197,4 +197,3 @@ Amiri, S., Clarke, B, \& Clarke, J. (2017). Clustering categorical data via ense
 Journal of Computational and Graphical Statistics. Doi: 10.1080/10618600.2017.1305278
 
 Xu, Z., \& Hao, B. (2009). CV-Tree update: a newly designed phylogenetic study platform using composition vectors and whole genomes. Nucleic acids research, 37(suppl 2), W174-W178.
-

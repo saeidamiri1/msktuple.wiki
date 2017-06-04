@@ -102,7 +102,9 @@ library('stats')
 ## Dataset-mitochondrial
 
 To explain the proposed methods and computational platform, we consider the Mitochondrial genome sequences of  different mammalian species are considered that were downloaded from NCBI, see  the table  in the below for details. Such data might be appropriate to discuss the proposed methods, because the Mitochondrial DNA is  highly conserved and has a rapid mutation rate, which makes it useful for examining transorganismic evolutionary relationships, see Brown et al.
- (1982). Sequence downloaded from NCBI are provided in the  standard `fasta` format, e.g.,  ` mammal9.fasta`  https://github.com/saeidamiri1/msktuple/tree/Mitochondrial.
+ (1982). Sequence downloaded from NCBI are provided in the  standard `fasta` format, see
+
+  https://github.com/saeidamiri1/msktuple/tree/Mitochondrial.
 
 
 | Species        | GenBank         | Length  |
@@ -118,7 +120,8 @@ To explain the proposed methods and computational platform, we consider the Mito
 |Rat| AC\_000022.2|16300|
 
 
-Read the data and save the data as a list, 
+R can directly read the sequences,
+
 ## ## 
  ```{r, echo = TRUE}
 XDATA0<-list()
@@ -144,7 +147,7 @@ R works faster with numeric value and requires less resources, hence it is appro
  ```{r, echo = TRUE}
 XDATA<-AllCtoN(XDATA0)
 ```
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the ```dissimilarity``` using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
 
  ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
@@ -174,7 +177,7 @@ hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
 
-The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
+The  function ```Edktuple``` can be used to invoke the ensemble dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
 dis<-Edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
@@ -187,6 +190,7 @@ The result is presented in the following figure
  
  
 ### Reference: 
+
 Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
 
  Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.

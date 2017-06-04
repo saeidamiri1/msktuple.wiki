@@ -94,16 +94,15 @@ Also load the following libraries (dependencies), that are necessary to import s
  ```{r, echo = TRUE}
 library('msktuple')
 library('seqinr')
+library('ape')
 library('MASS')
 library('stats')
  ```
 
-
-
 ## Dataset-mitochondrial
 
-To explain the proposed methods and computational platform, we consider the Mitochondrial genome sequences of  different mammalian species are considered that were downloaded from NCBI, see  the table  in the below for details. Such data might be appropriate to test and validate the proposed methods, because the Mitochondrial DNA is  highly conserved and has a rapid mutation rate, which makes it useful for examining transorganismic evolutionary relationships, see Brown et al.
- (1982). Sequence downloaded from NCBI are provided in the  standard `fasta` format, e.g.,  ` mam9.fasta`  https://github.com/saeidamiri1/faktuple/tree/Mitochondrial.
+To explain the proposed methods and computational platform, we consider the Mitochondrial genome sequences of  different mammalian species are considered that were downloaded from NCBI, see  the table  in the below for details. Such data might be appropriate to discuss the proposed methods, because the Mitochondrial DNA is  highly conserved and has a rapid mutation rate, which makes it useful for examining transorganismic evolutionary relationships, see Brown et al.
+ (1982). Sequence downloaded from NCBI are provided in the  standard `fasta` format, e.g.,  ` mammal9.fasta`  https://github.com/saeidamiri1/msktuple/tree/Mitochondrial.
 
 
 | Species        | GenBank         | Length  |
@@ -135,7 +134,7 @@ XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
 
  ```
 
-If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
+If multiple sequences are combined in a single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
 
  ```{r, echo = TRUE}
 XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mammal9.fasta')
@@ -145,7 +144,7 @@ R works faster with numeric value and requires less resources, hence it is appro
  ```{r, echo = TRUE}
 XDATA<-AllCtoN(XDATA0)
 ```
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```rktuple```, ```rhoktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the ```dissimilarity``` using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the ```dissimilarity``` using lktuple with ```ell=3```
 
  ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
@@ -163,7 +162,7 @@ plot(hc,label=cluslab, xlab="",sub="")
  The result is presented in the following figure
  <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/original.jpeg" alt="">
 
-To speed-up the process, one can access more cores to run the calculations. This script illustrates how to utilize multiple cores: 
+To speed-up the process, use more than one core. This script illustrates how to utilize multiple cores: 
 
  ```{r, echo = TRUE}
 library(foreach)

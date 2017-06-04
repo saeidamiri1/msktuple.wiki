@@ -135,10 +135,10 @@ XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
 
  ```
 
-If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mamma9.fasta', and stored in GitHub. Data files can be imported using the following code:
+If multiple sequences are combined in an single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
 
  ```{r, echo = TRUE}
-?????XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mamm9.fasta')
+XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mammal9.fasta')
  ```
 
 R works faster with numeric value and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 

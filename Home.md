@@ -180,7 +180,7 @@ The  function ```Edktuple``` can be used to invoke the ```ensemble``` dissimilar
  ```{r, echo = TRUE}
 dis<-Edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
-plot(hc,label=cluslab)
+plot(hc,label=cluslab, xlab="",sub="")
  ```
 
 The result is presented in the following figure

@@ -1,4 +1,4 @@
-# msktuple: A R library to run Multiple Sequence Free- Alignment via k-tuple
+# msktuple: An R library to run Multiple Sequence Free- Alignment via k-tuple
 
 
 The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
@@ -28,7 +28,7 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 
 
 
-where ![f3], ![f4], where ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the n sequences. Note the distances that will discuss the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
+where ![f3], ![f4], and ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the n sequences. Note the distances that will discuss the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
 
 The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired distance measures).  By using a dissimilarity matrix and a distance matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
 
@@ -48,7 +48,7 @@ Let ![f7] and ![f8], i=1,...,4 be the relative frequency of A, T, C and G in the
 [f10]: http://chart.apis.google.com/chart?cht=tx&chl={4^\ell}
 [f11]:http://chart.apis.google.com/chart?cht=tx&chl={S_1[i,i%28x%29%2B\ell-1]}
 
-Instead of using single nucleotides, one may consider a short word length ![ell] and map each sub-sequence of length ![L1], length of ![S1] into vectors of length ![ell] to assess the similarity of sequences, which is referred to as k-tuple. For the k-tuple with 2 sliding windows, there are 4^2 situations, i.e., {AA,AT,...,GG}; and for ![ell] sliding windows, there are ![f10] situations. Let's define a string of size ![ell] at the location i as ![f11]. Then all possible (or interesting) k-tuples are defined by:
+Instead of using single nucleotides, one may consider a short word length ![ell] and map each sub-sequence of length ![L1], length of ![S1] into vectors of length ![ell] to assess the similarity of sequences, which is referred to as k-tuple. For the k-tuple with 2 sliding windows, there are 4^2 possible combinations, i.e., {AA,AT,...,GG}; and for ![ell] sliding windows, there are ![f10] combinations. Let's define a string of size ![ell] at the location i as ![f11]. Then all possible (or interesting) k-tuples are defined by:
 
 [f12]:http://chart.apis.google.com/chart?cht=tx&chl={\mathcal{K}^\ell%20=%20\{\mathcal{K}_1,\ldots,\mathcal{K}_{\mathfrak{L}}%20\}}
  [f13]:http://chart.apis.google.com/chart?cht=tx&chl={\mathfrak{L}=4^\ell}
@@ -57,12 +57,14 @@ Instead of using single nucleotides, one may consider a short word length ![ell]
  [f15]:http://chart.apis.google.com/chart?cht=tx&chl={\upsilon_i=%20\mid%20\nu_i%20\mid}
  
  ![f12],
+
 where ![f13], define the count of them by
+
 ![f14]
 ![f15]
 
 [f16]:http://chart.apis.google.com/chart?cht=tx&chl={\nu_i}
-[f17]:http://chart.apis.google.com/chart?cht=tx&chl={p_{S_1i}=\frac{\upsilon_i}{L_1-\ell},~~~~~~~%20i\in%20\{1,\ldots,\mathfrak{L}\}}
+[f17]:http://chart.apis.google.com/chart?cht=tx&chl={p_{S_1i}=\frac{\upsilon_i}{L_1-\ell},~~~~~~~%20i\in%20\{1,\ldots,\mathfrak{L}\}},
 
 where |.| is the cardinality of a set, in this case the number of elements of ![f16]. Thus, the relative frequency can be expressed as:
 

@@ -127,7 +127,7 @@ To explain the proposed methods and computational platform, we consider the Mito
 |Rat| AC\_000022.2|16300|
 
 
-R can directly read the sequences,
+R can directly read the sequences from NCBI,
 
 ## ## 
  ```{r, echo = TRUE}
@@ -144,17 +144,17 @@ XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
 
  ```
 
-If multiple sequences are combined in a single fasta file,  the code still works. In practice, we combine all sequences into a single object that can be saved as file,  e.g.,  'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
+If multiple sequences are combined in a single fasta file,  the code still works. We combined all sequences into a single object 'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
 
  ```{r, echo = TRUE}
 XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/mammal9.fasta')
  ```
 
-R works faster with numeric value and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 
+R works faster with numeric values and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 
  ```{r, echo = TRUE}
 XDATA<-AllCtoN(XDATA0)
 ```
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple``` and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
 
  ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
@@ -184,7 +184,7 @@ hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
 
-The  function ```Edktuple``` can be used to invoke the ensemble dissimilarity. Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
+The  function ```Edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
 dis<-Edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")

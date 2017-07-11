@@ -148,6 +148,22 @@ XDATA0[[8]] <- read.GenBank("J01420.1",as.character = TRUE)[1]
 XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
 
  ```
+Or the sequences can be imported to R using  ```read.fasta()```
+
+ 
+ ```{r, echo = TRUE}# XDATA0<-list()
+ XDATA0[[1]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Ape.fasta')
+ XDATA0[[2]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Baboon.fasta')
+ XDATA0[[3]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Commonchimpanzee.fasta')
+ XDATA0[[4]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Gibbon.fasta')
+ XDATA0[[5]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Gorilla.fasta')
+ XDATA0[[6]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Human.fasta')
+ XDATA0[[7]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Mouse.fasta')
+ XDATA0[[8]]<- read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Rat.fasta') 
+XDATA0[[9]]<-
+ read.fasta(file= 'https://raw.githubusercontent.com/saeidamiri1/msktuple/Mitochondrial/Sumatranorangutan.fasta')
+ XDATA<-AllCtoN(XDATA0) 
+```
 
 If multiple sequences are combined in a single fasta file,  the code still works. We combined all sequences into a single object 'mammal9.fasta', and stored in GitHub. Data files can be imported using the following code:
 

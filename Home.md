@@ -1,4 +1,5 @@
-# msktuple: An R library to run Multiple Sequence Free- Alignment via k-tuple
+# msktuple: An R library to run Multiple Sequence Free- Alignment via k-tuple. 
+> msktuple Version 1, last 07/10/2017.
 
 
 The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
@@ -81,6 +82,10 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 [f19]:http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=%20\frac{1}{\mathfrak{L}}\sum_{i=1}^{\mathfrak{L}}%20\big(p_{S_1i}-p_{S_2i}\big%20)^2.}
  ![f19]
 
+
+
+Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity  that is considered here is in terms of the empirical distribution of location of element of k-tuple and it referred to as Distance via location based k-tuple. 
+ 
 ## Install msktuple
 
 We implemented and released a new library ` msktuple ` that provides an access to several alignment-free methods in one package that is continuously updated to support state-of-the-art alignment-free sequence modeling.  The ` msktuple` library is packed under R 3.4.0, so it will be compatible with R 3.4.0 (or later versions). The source code is  also provided on GitHub  https://github.com/saeidamiri1/msktuple/. To install on MAC OS, run the following code,

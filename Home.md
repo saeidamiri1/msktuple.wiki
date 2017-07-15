@@ -28,7 +28,6 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 [f6]:http://chart.apis.google.com/chart?cht=tx&chl={D(.,.)}
 
 
-
 where ![f3], ![f4], and ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the n sequences. Note the distances that will discuss the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
 
 The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired distance measures).  By using a dissimilarity matrix and a distance matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
@@ -141,7 +140,7 @@ XDATA0[[2]] <- read.GenBank("Y18001.1",as.character = TRUE)[1]
 XDATA0[[3]] <- read.GenBank("D38113.1",as.character = TRUE)[1]
 XDATA0[[4]] <- read.GenBank("X99256.1",as.character = TRUE)[1]
 XDATA0[[5]] <- read.GenBank("D38114.1",as.character = TRUE)[1]
-XDATA0[[6]] <- read.GenBank("V00662.12",as.character = TRUE)[1]
+XDATA0[[6]] <- read.GenBank("V00662.1",as.character = TRUE)[1]
 XDATA0[[7]] <- read.GenBank("NC_002083.1",as.character = TRUE)[1]
 XDATA0[[8]] <- read.GenBank("J01420.1",as.character = TRUE)[1]
 XDATA0[[9]] <- read.GenBank("AC_000022.2",as.character = TRUE)[1]
@@ -282,20 +281,17 @@ library(foreach)
 library(doParallel)
 library(parallel)
 no_cores<-detectCores() - 1
-dis1<-dktuple(XDATA,ell=3,Ncores=no_cores)
+dis1<-dktuple(XDATA,ell=3,Ncores=no_cores, method='lktuple')
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
-
 
 Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  the discussed function can be used for such situation, for instance, the following codes consider the distance by using three specific combinations of nucleotides 
 
  ```{r, echo = TRUE}
 ell0<-c("atat","atctg","aatt")
-dis1<-dktuple(XDATA,ell=ell0,Ncores=no_cores)
+dis1<-dktuple(XDATA,ell=ell0,Ncores=no_cores,method="lktuple")
  ```
-
-
 
 
 

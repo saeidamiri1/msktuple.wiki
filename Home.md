@@ -226,34 +226,34 @@ The frequency of sliding windows in the sequences can be calculated using ```fre
 Also the relative frequency of a specific combination of nucleotides can be obtained:
 
 ```{r, echo = TRUE}
-> ell0<-c("atat","atctg","aatt")
+> ell0<-c("ca" ,"ccc", "tact", "cctag")
 > freqcomb(XDATA,ell=ell0)
 [[1]]
-[1] 0.48351648 0.06043956 0.45604396
+[1] 0.74453941 0.17331434 0.06125356 0.02089269
 
 [[2]]
-[1] 0.46296296 0.06790123 0.46913580
+[1] 0.73444976 0.18468900 0.06459330 0.01626794
 
 [[3]]
-[1] 0.40096618 0.08695652 0.51207729
+[1] 0.71359458 0.19738752 0.06289308 0.02612482
 
 [[4]]
-[1] 0.4723926 0.0797546 0.4478528
+[1] 0.72288015 0.20085268 0.05542397 0.02084320
 
 [[5]]
-[1] 0.45728643 0.08542714 0.45728643
+[1] 0.72407045 0.19178082 0.06066536 0.02348337
 
 [[6]]
-[1] 0.42937853 0.08474576 0.48587571
+[1] 0.72041490 0.19330504 0.06129184 0.02498821
 
 [[7]]
-[1] 0.41818182 0.08484848 0.49696970
+[1] 0.71782178 0.20567057 0.05310531 0.02340234
 
 [[8]]
-[1] 0.37243402 0.04105572 0.58651026
+[1] 0.79050926 0.12557870 0.06539352 0.01851852
 
 [[9]]
-[1] 0.32191781 0.04794521 0.63013699
+[1] 0.76616379 0.15193966 0.05872845 0.02316810
 ```
 
 At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```

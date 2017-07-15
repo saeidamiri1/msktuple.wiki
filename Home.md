@@ -298,7 +298,7 @@ dis1<-dktuple(XDATA,ell=ell0,Ncores=no_cores,method="lktuple")
 The  function ```Edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
-dis<-Edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
+dis<-edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab, xlab="",sub="")
  ```
@@ -311,7 +311,7 @@ The result is presented in the following figure
 
 Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
 
- Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
+Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
 Journal of Theoretical Biology, 407, 318-327 
 
 Amiri, S., Clarke, B, \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. 

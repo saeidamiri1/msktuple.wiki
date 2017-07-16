@@ -2,7 +2,7 @@
 > msktuple Version 1, last 07/10/2017.
 
 
-The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free distance measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
+The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free dissimilarity measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
 
 Since these bases are not randomly distributed, it is natural to count the number of K-letter words (k-tuple) or any possible patterns that a pair of sequences have in common. Most alignment-free methods are based on word-counting, which considers the frequency of joint neighboring words without any correction of their locations in the sequence. Our approach is based on tracking the position of nucleotides in sequence and using the underlying distribution of data to recognize homologous genomic sequences.
 
@@ -28,9 +28,9 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 [f6]:http://chart.apis.google.com/chart?cht=tx&chl={D(.,.)}
 
 
-where ![f3], ![f4], and ![f5]. We are looking for a distance metric ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired distance matrix where each entry corresponds to the pairwise distance ![f6]. This dissimilarity matrix represents the distances between the n sequences. Note the distances that will discuss the following subsection might not fulfill the triangle inequalities so  it is more appropriate to refer to it as dissimilarity, although for the convenience we use distance. 
+where ![f3], ![f4], and ![f5]. We are looking for a dissimilarity ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired dissimilarity(distance) matrix where each entry corresponds to the pairwise dissimilarity ![f6]. This dissimilarity matrix represents the dissimilarities between the n sequences. We relax the distance-metric requirement for the measure to satisfy the triangle inequality, and thus, it may be more appropriate to refer to these metrics as dissimilarity measures, although it’s shorter and more convenient to call them distances. 
 
-The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired distance measures).  By using a dissimilarity matrix and a distance matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
+The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired dissimilarity measures).  By using a dissimilarity matrix and a dissimilarity(distance) matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
 
 The output of this algorithm is a dendrogram, which provides a way to explore the resulting hierarchical classification. In order to achieve a hierarchical clustering, linkage-based algorithms (average linkage) are used
 
@@ -38,7 +38,7 @@ The output of this algorithm is a dendrogram, which provides a way to explore th
 
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl={p_{S_2i}}
 
-Let ![f7] and ![f8], i=1,...,4 be the relative frequency of A, T, C and G in the sequences ![S1] and ![S2], respectively. The distance between two sequences can be calculated via the Euclidean distance:
+Let ![f7] and ![f8], i=1,...,4 be the relative frequency of A, T, C and G in the sequences ![S1] and ![S2], respectively. The dissimilarity between two sequences can be calculated via the Euclidean distance:
 
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=%20\sum_{i=1}^4%20(p_{S_1i}-p_{S_2i})^2.}
 
@@ -70,20 +70,20 @@ where |.| is the cardinality of a set, in this case the number of elements of ![
 
 ![f17]
 
-where ![L1] is the length of sequence. Using these relative frequencies as proxies of the corresponding probabilities, the between-sequence distance can be obtained as follows: 
+where ![L1] is the length of sequence. Using these relative frequencies as proxies of the corresponding probabilities, the between-sequence dissimilarity can be obtained as follows: 
 
 [f18]:http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=\sum_{i=1}^{\mathfrak{L}}%20\big(p_{S_1i}-p_{S_2i}\big%20)^2}
 
 ![f18]
 
-This is referred to as the naive k-tuple.  We use  the (normalized) average frequency distance measure
+This is referred to as the naive k-tuple.  We use  the (normalized) average frequency dissimilarity measure
 
 [f19]:http://chart.apis.google.com/chart?cht=tx&chl={D(S_1,S_2)=%20\frac{1}{\mathfrak{L}}\sum_{i=1}^{\mathfrak{L}}%20\big(p_{S_1i}-p_{S_2i}\big%20)^2.}
  ![f19]
 
 
 
-Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity  that is considered here is in terms of the empirical distribution of location of element of k-tuple and it referred to as Distance via location based k-tuple. 
+Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity  that is considered here is in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple. 
  
 ## Install msktuple
 
@@ -286,7 +286,7 @@ hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
 
-Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  the discussed function can be used for such situation, for instance, the following codes consider the distance by using three specific combinations of nucleotides 
+Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  the discussed function can be used for such situation, for instance, the following codes consider the dissimilarity by using three specific combinations of nucleotides 
 
  ```{r, echo = TRUE}
 ell0<-c("atat","atctg","aatt")

@@ -185,7 +185,7 @@ The function  ```tuples(ell)``` generates all possible combinations for a given 
 
  ```{r, echo = TRUE}
 > tuples(2)
- [1] "aa" "ta" "ca" "ga" "at" "tt" "ct" "gt" "ac" "tc" "cc" "gc" "ag" "tg" "cg" "gg"
+[1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
 ```
 To find all tuples of size ell in data set, add the sequence data
   
@@ -196,9 +196,8 @@ tuples(2,XDATA)
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
-> stuples0<-tuples(4)
+> stuples0<-tuples(2)
 > freqcomb(sdata=XDATA,stuples=stuples0)
-???????
 ```
 
 
@@ -207,20 +206,37 @@ Also the relative frequency of a specific combination of nucleotides can be obta
 ```{r, echo = TRUE}
 > stuples0<-c("1212","12324","1122")
 > freqcomb(sdata=XDATA,stuples=stuples0)
-????
+[[1]]
+[1] 0.51020408 0.06122449 0.42857143
+
+[[2]]
+[1] 0.48554913 0.06936416 0.44508671
+
+[[3]]
+[1] 0.41395349 0.08837209 0.49767442
+
+[[4]]
+[1] 0.48235294 0.08235294 0.43529412
+
+[[5]]
+[1] 0.47619048 0.08571429 0.43809524
+
+[[6]]
+[1] 0.44324324 0.08648649 0.47027027
+
+[[7]]
+[1] 0.42352941 0.08823529 0.48823529
+
+[[8]]
+[1] 0.39664804 0.04189944 0.56145251
+
+[[9]]
+[1] 0.33774834 0.04966887 0.61258278
 ```
 
 At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```.
 To speed-up the process, use more than one core. The following scripts illustrate how to utilize multiple cores to calculate the dissimilarity matrix using lktuple with ```ell=3```
 
-```{r, echo = TRUE}
-dis<-dktuple(XDATA,ell=3, method='lktuple')
-```
-
-
-
- 
-To speed-up the process, use more than one core. This script illustrates how to utilize multiple cores: 
 
  ```{r, echo = TRUE}
 library(foreach)
@@ -231,7 +247,7 @@ stuples0<-tuples(3)
 dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
  ```
 
-Dendrogram plots can be generated with the following script, 
+Dendrogram plot can be generated with the following script, 
 
  ```{r, echo = TRUE}
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
@@ -244,7 +260,7 @@ The result is presented in the following figure
  <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/original.jpeg" alt="">
 
 
-Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  not necessarily same lengths, the  function ```dktuple`` can be used for such situation, for instance, the following codes consider the dissimilarity by using three specific combinations of nucleotides 
+Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  not necessarily the same lengths, the  function ```dktuple`` can be used for such situation, for instance, the following scripts consider the dissimilarity by using three specific combinations of nucleotides 
 
  ```{r, echo = TRUE}
 stuples0<-c("1212","12324","1122")
@@ -280,12 +296,9 @@ The result is presented in the following figure
 Amiri, S., & Dinov, I. D. (2017). msktuple: An R Library for Alignment-Free Multiple Sequence k-Tuple Analysis. 
 Chemometrics and Intelligent Laboratory Systems. Accepted
 
-Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
-
 Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
 Journal of Theoretical Biology, 407, 318-327 
 
-Amiri, S., Clarke, B, \& Clarke, J. (2017). Clustering categorical data via ensembling dissimilarity matrices. 
-Journal of Computational and Graphical Statistics. Doi: 10.1080/10618600.2017.1305278
+Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
 
 Xu, Z., \& Hao, B. (2009). CV-Tree update: a newly designed phylogenetic study platform using composition vectors and whole genomes. Nucleic acids research, 37(suppl 2), W174-W178.

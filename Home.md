@@ -83,7 +83,7 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 
 
 
-Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity  that is considered here is in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple. 
+Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity that is implemented in the ```msktuple ``` library is in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple, see https://github.com/saeidamiri1/msktuple/blob/master/cmbp07172017.pdf. 
  
 ## Install msktuple
 
@@ -100,14 +100,20 @@ install.packages("downloadfolder\msktuple_1.0.zip", repos=NULL, type="source")
 ``` 
 
 
-Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, statistical, modeling and optimization calculations:
+Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, statistical calculations:
  ```{r, echo = TRUE}
 library('msktuple')
 library('seqinr')
 library('ape')
 library('MASS')
 library('stats')
+library('Biostrings')
  ```
+Note: The ```Biostrings```  is part of the bioconductor, it can be loaded in R as below
+```
+source("https://bioconductor.org/biocLite.R")
+biocLite('Biostrings')
+```
 
 ## Dataset-mitochondrial
 
@@ -169,94 +175,42 @@ XDATA0<-read.fasta(file = 'https://raw.githubusercontent.com/saeidamiri1/msktupl
 
 R works faster with numeric values and requires less resources, hence it is appropriate to convert the data from {A,T,C,G} to {1,2,3,4}, the following code carries out this conversion 
  ```{r, echo = TRUE}
-XDATA<-AllCtoN(XDATA0)
+XDATA<-CtoN(XDATA0)
 ```
 
 
 
 
-The function  ```allcomb(ell)``` generates all possible combinations for a given sliding window length.
+The function  ```tuples(ell)``` generates all possible combinations for a given sliding window length.
 
  ```{r, echo = TRUE}
-> allcomb(2)
+> tuples(2)
  [1] "aa" "ta" "ca" "ga" "at" "tt" "ct" "gt" "ac" "tc" "cc" "gc" "ag" "tg" "cg" "gg"
 ```
+To find all tuples of size ell in data set, add the sequence data
+  
+ ```{r, echo = TRUE}
+tuples(2,XDATA) 
+```
+
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
-> freqcomb(XDATA,ell=2)
-[[1]]
- [1] 0.08374194 0.09135484 0.10116129 0.03883871 0.08412903 0.05251613 0.09212903 0.02548387
- [9] 0.10012903 0.07516129 0.07967742 0.04354839 0.04709677 0.03516129 0.02554839 0.02432258
-
-[[2]]
- [1] 0.08316575 0.09088550 0.09957833 0.03866364 0.08102498 0.05325981 0.09127473 0.02718132
- [9] 0.10055141 0.07408368 0.08154395 0.04391826 0.04755109 0.03451184 0.02763542 0.02517029
-
-[[3]]
- [1] 0.07962423 0.09264658 0.09556203 0.04036281 0.08286362 0.05364431 0.09316489 0.02669258
- [9] 0.09530288 0.07670878 0.08448332 0.04425008 0.05034014 0.03336573 0.02753482 0.02345319
-
-[[4]]
- [1] 0.07845052 0.08476562 0.09934896 0.03984375 0.07825521 0.04850260 0.09173177 0.02662760
- [9] 0.09707031 0.07727865 0.08763021 0.04876302 0.04863281 0.03457031 0.03196615 0.02656250
-
-[[5]]
- [1] 0.07889042 0.09030100 0.09705554 0.04019936 0.08269395 0.05174110 0.09246508 0.02885435
- [9] 0.09417011 0.07816906 0.08348088 0.04452751 0.05062627 0.03554331 0.02734606 0.02393600
-
-[[6]]
- [1] 0.07834758 0.08890184 0.09893810 0.03995079 0.07970733 0.05192955 0.09324009 0.02700078
- [9] 0.09660710 0.07782958 0.08495208 0.04590780 0.05147630 0.03321678 0.02816628 0.02382802
-
-[[7]]
- [1] 0.07876221 0.08195440 0.10390879 0.03921824 0.07635179 0.04631922 0.09381107 0.02469055
- [9] 0.09889251 0.08026059 0.09087948 0.04814332 0.04983713 0.03263844 0.02957655 0.02475570
-
-[[8]]
- [1] 0.09499148 0.11046283 0.08955028 0.04333290 0.10810279 0.07158778 0.07991347 0.02845155
- [9] 0.08306018 0.07119444 0.05716533 0.03395831 0.05211748 0.03481054 0.01874918 0.02255146
-
-[[9]]
- [1] 0.09464966 0.10148547 0.09346654 0.04456422 0.10187985 0.06474300 0.08189825 0.02688313
- [9] 0.08544761 0.07545682 0.06526883 0.03516498 0.05212304 0.03371894 0.02070461 0.02254502
+> stuples0<-tuples(4)
+> freqcomb(sdata=XDATA,stuples=stuples0)
+???????
 ```
 
 
 Also the relative frequency of a specific combination of nucleotides can be obtained:
 
 ```{r, echo = TRUE}
-> ell0<-c("ca" ,"ccc", "tact", "cctag")
-> freqcomb(XDATA,ell=ell0)
-[[1]]
-[1] 0.74453941 0.17331434 0.06125356 0.02089269
-
-[[2]]
-[1] 0.73444976 0.18468900 0.06459330 0.01626794
-
-[[3]]
-[1] 0.71359458 0.19738752 0.06289308 0.02612482
-
-[[4]]
-[1] 0.72288015 0.20085268 0.05542397 0.02084320
-
-[[5]]
-[1] 0.72407045 0.19178082 0.06066536 0.02348337
-
-[[6]]
-[1] 0.72041490 0.19330504 0.06129184 0.02498821
-
-[[7]]
-[1] 0.71782178 0.20567057 0.05310531 0.02340234
-
-[[8]]
-[1] 0.79050926 0.12557870 0.06539352 0.01851852
-
-[[9]]
-[1] 0.76616379 0.15193966 0.05872845 0.02316810
+> stuples0<-c("1212","12324","1122")
+> freqcomb(sdata=XDATA,stuples=stuples0)
+????
 ```
 
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the  function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
 
 ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
@@ -281,17 +235,21 @@ library(foreach)
 library(doParallel)
 library(parallel)
 no_cores<-detectCores() - 1
-dis1<-dktuple(XDATA,ell=3,Ncores=no_cores, method='lktuple')
+stuples0<-tuples(3)
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
+
+cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human','SuOrangutan', 'Mouse','Rat')
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
 
-Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  the discussed function can be used for such situation, for instance, the following codes consider the dissimilarity by using three specific combinations of nucleotides 
+Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  not necessarily same lengths, the  function ```dktuple`` can be used for such situation, for instance, the following codes consider the dissimilarity by using three specific combinations of nucleotides 
 
  ```{r, echo = TRUE}
-ell0<-c("atat","atctg","aatt")
-dis1<-dktuple(XDATA,ell=ell0,Ncores=no_cores,method="lktuple")
+stuples0<-c("1212","12324","1122")
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
  ```
+
 
 
 

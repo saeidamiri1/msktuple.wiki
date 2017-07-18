@@ -242,9 +242,9 @@ To speed-up the process, use more than one core. The following scripts illustrat
 library(foreach)
 library(doParallel)
 library(parallel)
-no_cores<-detectCores() - 1
+nc0<-detectCores() - 1
 stuples0<-tuples(3)
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="lktuple")
  ```
 
 Dendrogram plot can be generated with the following script, 
@@ -264,13 +264,13 @@ Also the dissimilarity matrix can be  calculated for a specific combination of n
 
  ```{r, echo = TRUE}
 stuples0<-c("1212","12324","1122")
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="lktuple")
  ```
 
 When ell is big, the procedure is time consuming because the function goes through all combinations, the solution is to find tuples of  length ell existing in the sequences data, see the following codes
  ```{r, echo = TRUE}
 stuples0<-tuples(7,XDATA)
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="cvtktuple")
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="cvtktuple")
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
@@ -283,7 +283,7 @@ rtuples0<-list()
 rtuples0[[1]]<-tuples(2)
 rtuples0[[2]]<-tuples(3)
 
-dis<-edktuple(sdata=XDATA,rtuples=rtuples0,Ncores=no_cores,method="lktuple")
+dis<-edktuple(sdata=XDATA,rtuples=rtuples0,Ncores=nc0,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab, xlab="",sub="")
  ```

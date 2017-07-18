@@ -210,24 +210,16 @@ Also the relative frequency of a specific combination of nucleotides can be obta
 ????
 ```
 
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following code calculates the dissimilarity matrix using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```.
+To speed-up the process, use more than one core. The following scripts illustrate how to utilize multiple cores to calculate the dissimilarity matrix using lktuple with ```ell=3```
 
 ```{r, echo = TRUE}
 dis<-dktuple(XDATA,ell=3, method='lktuple')
 ```
 
-Dendrogram plots can be generated with the following script, 
 
- ```{r, echo = TRUE}
-hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
-cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human', 'SuOrangutan',
-           'Mouse','Rat')
-plot(hc,label=cluslab, xlab="",sub="")
- ```
 
- The result is presented in the following figure
- <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/original.jpeg" alt="">
-
+ 
 To speed-up the process, use more than one core. This script illustrates how to utilize multiple cores: 
 
  ```{r, echo = TRUE}
@@ -237,11 +229,20 @@ library(parallel)
 no_cores<-detectCores() - 1
 stuples0<-tuples(3)
 dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
-hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
+ ```
 
-cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human','SuOrangutan', 'Mouse','Rat')
+Dendrogram plots can be generated with the following script, 
+
+ ```{r, echo = TRUE}
+hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
+cluslab<-c('Ape','Baboon','Chimpanzee','Gibbon','Gorilla','Human', 'SuOrangutan',
+           'Mouse','Rat')
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
+
+The result is presented in the following figure
+ <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/original.jpeg" alt="">
+
 
 Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  not necessarily same lengths, the  function ```dktuple`` can be used for such situation, for instance, the following codes consider the dissimilarity by using three specific combinations of nucleotides 
 

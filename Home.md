@@ -196,16 +196,16 @@ tuples(2,XDATA)
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
-> stuples0<-tuples(2)
-> freqcomb(sdata=XDATA,stuples=stuples0)
+> st0<-tuples(2)
+> freqcomb(sdata=XDATA,stuples=st0)
 ```
 
 
 Also the relative frequency of a specific combination of nucleotides can be obtained:
 
 ```{r, echo = TRUE}
-> stuples0<-c("1212","12324","1122")
-> freqcomb(sdata=XDATA,stuples=stuples0)
+> st0<-c("1212","12324","1122")
+> freqcomb(sdata=XDATA,stuples=st0)
 [[1]]
 [1] 0.51020408 0.06122449 0.42857143
 
@@ -243,8 +243,8 @@ library(foreach)
 library(doParallel)
 library(parallel)
 nc0<-detectCores() - 1
-stuples0<-tuples(3)
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="lktuple")
+st0<-tuples(3)
+dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```
 
 Dendrogram plot can be generated with the following script, 
@@ -263,14 +263,14 @@ The result is presented in the following figure
 Also the dissimilarity matrix can be  calculated for a specific combination of nucleotides instead considering all possible combinations,  not necessarily the same lengths, the  function ```dktuple`` can be used for such situation, for instance, the following scripts consider the dissimilarity by using three specific combinations of nucleotides 
 
  ```{r, echo = TRUE}
-stuples0<-c("1212","12324","1122")
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="lktuple")
+st0<-c("1212","12324","1122")
+dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```
 
 When ell is big, the procedure is time consuming because the function goes through all combinations, the solution is to find tuples of  length ell existing in the sequences data, see the following codes
  ```{r, echo = TRUE}
-stuples0<-tuples(7,XDATA)
-dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=nc0,method="cvtktuple")
+st0<-tuples(7,XDATA)
+dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="cvtktuple")
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
  ```
@@ -279,11 +279,11 @@ plot(hc1,label=cluslab, xlab="",sub="")
 The  function ```edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
-rtuples0<-list()
-rtuples0[[1]]<-tuples(2)
-rtuples0[[2]]<-tuples(3)
+rt0<-list()
+rt0[[1]]<-tuples(2)
+rt0[[2]]<-tuples(3)
 
-dis<-edktuple(sdata=XDATA,rtuples=rtuples0,Ncores=nc0,method="lktuple")
+dis<-edktuple(sdata=XDATA,rtuples=rt0,Ncores=nc0,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab, xlab="",sub="")
  ```

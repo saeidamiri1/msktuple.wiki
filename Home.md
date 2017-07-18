@@ -250,13 +250,23 @@ stuples0<-c("1212","12324","1122")
 dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="lktuple")
  ```
 
+When ell is big, the procedure is time consuming because the function goes through all combinations, the solution is to find tuples of  length ell existing in the sequences data, see the following codes
+ ```{r, echo = TRUE}
+stuples0<-tuples(7,XDATA)
+dis1<-dktuple(sdata=XDATA,stuples=stuples0,Ncores=no_cores,method="cvtktuple")
+hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
+plot(hc1,label=cluslab, xlab="",sub="")
+ ```
 
 
-
-The  function ```Edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
+The  function ```edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
-dis<-edktuple(XDATA,Rell=c(2,3),Ncores=no_cores,method="lktuple")
+rtuples0<-list()
+rtuples0[[1]]<-tuples(2)
+rtuples0[[2]]<-tuples(3)
+
+dis<-edktuple(sdata=XDATA,rtuples=rtuples0,Ncores=no_cores,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
 plot(hc,label=cluslab, xlab="",sub="")
  ```
@@ -266,6 +276,8 @@ The result is presented in the following figure
  
  
 ### Reference: 
+Amiri, S., & Dinov, I. D. (2017). msktuple: An R Library for Alignment-Free Multiple Sequence k-Tuple Analysis. 
+Chemometrics and Intelligent Laboratory Systems. Accepted
 
 Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
 

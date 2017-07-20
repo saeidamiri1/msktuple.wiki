@@ -28,7 +28,7 @@ Since these bases are not randomly distributed, it is natural to count the numbe
 [f6]:http://chart.apis.google.com/chart?cht=tx&chl={D(.,.)}
 
 
-where ![f3], ![f4], and ![f5]. We are looking for a dissimilarity ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired dissimilarity(distance) matrix where each entry corresponds to the pairwise dissimilarity ![f6]. This dissimilarity matrix represents the dissimilarities between the n sequences. We relax the distance-metric requirement for the measure to satisfy the triangle inequality, and thus, it may be more appropriate to refer to these metrics as dissimilarity measures, although it’s shorter and more convenient to call them distances. 
+where ![f3], ![f4], and ![f5]. We are looking for a dissimilarity ![f6] representing the difference between these two sequences. For n sequences, we can compute a paired dissimilarity(distance) matrix where each entry corresponds to the pairwise dissimilarity ![f6]. This dissimilarity matrix represents the dissimilarities between the n sequences. We relax the distance-metric requirement for the measure to satisfy the triangle inequality, and thus, it may be more appropriate to refer to these metrics as dissimilarity measures. 
 
 The direct application of ![f6] is in the phylogenetic tree that often is presented using clustering method, dendrogram; this clustering method represents an unsupervised technique for identifying natural classes within a set of data. The main idea is to group unlabeled data into subsets where the within-group sub-sequences are fairly homogeneous (in terms of their paired dissimilarity measures).  By using a dissimilarity matrix and a dissimilarity(distance) matrix, we designed a hierarchical algorithm that may be used to combine clusters and thereby obtain a phylogenetic tree. 
 
@@ -83,7 +83,7 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 
 
 
-Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part.  The other dissimilarity that is implemented in the ```msktuple ``` library is in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple, see https://github.com/saeidamiri1/msktuple/blob/master/cmbp07172017.pdf. 
+Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part. Currently Amiri and Dinov (2016) study the Alighnment-Free in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple, see https://github.com/saeidamiri1/msktuple/blob/master/cmbp07172017.pdf. These dissimilarities are implemented in the ```msktuple ``` library, the remaining explains this library. 
  
 ## Install msktuple
 
@@ -100,7 +100,7 @@ install.packages("downloadfolder\msktuple_1.0.zip", repos=NULL, type="source")
 ``` 
 
 
-Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, statistical calculations:
+Also load the following libraries (dependencies), that are necessary to import sequences into R and to carry out some of the matrix, parallel, and statistical calculations:
  ```{r, echo = TRUE}
 library('msktuple')
 library('seqinr')
@@ -112,7 +112,7 @@ library(foreach)
 library(doParallel)
 library(parallel)
  ```
-Note: The ```Biostrings```  is part of the bioconductor, it can be loaded in R as below
+Note: The ```Biostrings```  is a part of the bioconductor, it can be installed in R as below
 ```
 source("https://bioconductor.org/biocLite.R")
 biocLite('Biostrings')
@@ -187,17 +187,11 @@ The function  ```tuples(ell)``` generates all possible combinations for a given 
 > tuples(ell=2)
 [1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
 ```
-To find all tuples of size ell in data set, add the sequence data. For large dataset and nif ```ell```, the calculation is time-consuming, hence running functions parallely on multiples cordes decreases the time.  To expedite the calculations, use multiple cores; the ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
+To find all tuples of size ell in data set, 
 
  ```{r, echo = TRUE}
-nc0<-detectCores() - 1
+tuples(ell=2,sdata=XDATA) 
 ```
-We added the ```Ncores``` argument to our functions for the number of cores. 
-  
- ```{r, echo = TRUE}
-tuples(ell=2,sdata=XDATA,Ncores=nc0) 
-```
-
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
@@ -238,6 +232,21 @@ Also the relative frequency of a specific combination of nucleotides can be obta
 [[9]]
 [1] 0.33774834 0.04966887 0.61258278
 ```
+
+
+For large dataset and big ```ell```, the calculation is time-consuming, hence it is necessary to  run functions parallely.  To expedite the calculations, use multiple cores; the ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
+
+ ```{r, echo = TRUE}
+nc0<-detectCores() - 1
+```
+We added the ```Ncores``` argument to our functions for the number of cores. 
+  
+ ```{r, echo = TRUE}
+tuples(ell=2,sdata=XDATA,Ncores=nc0) 
+```
+
+
+
 
 At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following scripts illustrate how to utilize multiple cores to calculate the dissimilarity matrix using lktuple with ```ell=3```
 

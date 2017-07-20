@@ -108,6 +108,9 @@ library('ape')
 library('MASS')
 library('stats')
 library('Biostrings')
+library(foreach)
+library(doParallel)
+library(parallel)
  ```
 Note: The ```Biostrings```  is part of the bioconductor, it can be loaded in R as below
 ```
@@ -179,24 +182,22 @@ XDATA<-CtoN(XDATA0)
 ```
 
 
-
-
 The function  ```tuples(ell)``` generates all possible combinations for a given sliding window length.
 
  ```{r, echo = TRUE}
-> tuples(2)
+> tuples(ell=2,Ncores=nc0)
 [1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
 ```
 To find all tuples of size ell in data set, add the sequence data
   
  ```{r, echo = TRUE}
-tuples(2,XDATA) 
+tuples(ell=2,sdata=XDATA,Ncores=nc0) 
 ```
 
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
-> st0<-tuples(2)
+> st0<-tuples(ell=2,Ncores=nc0)
 > freqcomb(sdata=XDATA,stuples=st0)
 ```
 
@@ -239,11 +240,8 @@ To speed-up the process, use more than one core. The following scripts illustrat
 
 
  ```{r, echo = TRUE}
-library(foreach)
-library(doParallel)
-library(parallel)
 nc0<-detectCores() - 1
-st0<-tuples(3)
+st0<-tuples(ell=3,Ncores=nc0)
 dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```
 
@@ -269,7 +267,7 @@ dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
 
 When ell is big, the procedure is time consuming because the function goes through all combinations, the solution is to find tuples of  length ell existing in the sequences data, see the following codes
  ```{r, echo = TRUE}
-st0<-tuples(7,XDATA)
+st0<-tuples(ell=7,sdata=XDATA,Ncores=nc0)
 dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="cvtktuple")
 hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
 plot(hc1,label=cluslab, xlab="",sub="")
@@ -280,8 +278,8 @@ The  function ```edktuple``` can be used to invoke the ensemble dissimilarity. H
 
  ```{r, echo = TRUE}
 rt0<-list()
-rt0[[1]]<-tuples(2)
-rt0[[2]]<-tuples(3)
+rt0[[1]]<-tuples(ell=2,Ncores=nc0)
+rt0[[2]]<-tuples(ell=3,Ncores=nc0)
 
 dis<-edktuple(sdata=XDATA,rtuples=rt0,Ncores=nc0,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)

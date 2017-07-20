@@ -181,6 +181,12 @@ R works faster with numeric values and requires less resources, hence it is appr
 XDATA<-CtoN(XDATA0)
 ```
 
+To expedite the calculations, use multiple cores. The ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
+
+ ```{r, echo = TRUE}
+nc0<-detectCores() - 1
+```
+We added the ```Ncores``` argument to our functions for the number of cores. 
 
 The function  ```tuples(ell)``` generates all possible combinations for a given sliding window length.
 
@@ -235,12 +241,10 @@ Also the relative frequency of a specific combination of nucleotides can be obta
 [1] 0.33774834 0.04966887 0.61258278
 ```
 
-At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```.
-To speed-up the process, use more than one core. The following scripts illustrate how to utilize multiple cores to calculate the dissimilarity matrix using lktuple with ```ell=3```
+At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented. They can be invoked using the function 'dktuple' with option of ```nktuple```, ```cvtktuple```, and ```lktuple```, the default method is ```lktuple```. The following scripts illustrate how to utilize multiple cores to calculate the dissimilarity matrix using lktuple with ```ell=3```
 
 
  ```{r, echo = TRUE}
-nc0<-detectCores() - 1
 st0<-tuples(ell=3,Ncores=nc0)
 dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```

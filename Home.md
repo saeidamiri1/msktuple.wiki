@@ -181,20 +181,18 @@ R works faster with numeric values and requires less resources, hence it is appr
 XDATA<-CtoN(XDATA0)
 ```
 
-To expedite the calculations, use multiple cores. The ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
+The function  ```tuples(ell)``` generates all possible combinations for a given sliding window length.
+
+ ```{r, echo = TRUE}
+> tuples(ell=2)
+[1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
+```
+To find all tuples of size ell in data set, add the sequence data. For large dataset and nif ```ell```, the calculation is time-consuming, hence running functions parallely on multiples cordes decreases the time.  To expedite the calculations, use multiple cores; the ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
 
  ```{r, echo = TRUE}
 nc0<-detectCores() - 1
 ```
 We added the ```Ncores``` argument to our functions for the number of cores. 
-
-The function  ```tuples(ell)``` generates all possible combinations for a given sliding window length.
-
- ```{r, echo = TRUE}
-> tuples(ell=2,Ncores=nc0)
-[1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
-```
-To find all tuples of size ell in data set, add the sequence data
   
  ```{r, echo = TRUE}
 tuples(ell=2,sdata=XDATA,Ncores=nc0) 
@@ -203,7 +201,7 @@ tuples(ell=2,sdata=XDATA,Ncores=nc0)
 
 The frequency of sliding windows in the sequences can be calculated using ```freqcomb```
 ```
-> st0<-tuples(ell=2,Ncores=nc0)
+> st0<-tuples(ell=2)
 > freqcomb(sdata=XDATA,stuples=st0)
 ```
 
@@ -245,7 +243,7 @@ At the moment three methods, naive k-tuple, CV-Tree and lktuple are implemented.
 
 
  ```{r, echo = TRUE}
-st0<-tuples(ell=3,Ncores=nc0)
+st0<-tuples(ell=3)
 dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```
 
@@ -270,20 +268,40 @@ dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
  ```
 
 When ell is big, the procedure is time consuming because the function goes through all combinations, the solution is to find tuples of  length ell existing in the sequences data, see the following codes
+
  ```{r, echo = TRUE}
-st0<-tuples(ell=7,sdata=XDATA,Ncores=nc0)
-dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="cvtktuple")
-hc1<-hclust(as.dist(t(dis1)), method = "average", members = NULL)
-plot(hc1,label=cluslab, xlab="",sub="")
+> st0<-tuples(ell=6,sdata=XDATA,Ncores=nc0)
+> dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
+0.753223 of tuples have very few frequencies 
+so lktuple might not be reliable for your data. Plesase 
+decrease the size of sliging window 
+ or use CVTRee
  ```
 
+It shows there are many tuples with few frequencies, since we use the distribution, the result is 
+unreliable,  hence decreasing the ell would be necessary, 
+ ```{r, echo = TRUE}
+>st0<-tuples(ell=5,sdata=XDATA,Ncores=nc0)
+>dis1<-dktuple(sdata=XDATA,stuples=st0,Ncores=nc0,method="lktuple")
+ ```
+
+To make sure the tuples exist in all sequences, run the following codes 
+ ```{r, echo = TRUE}
+l0<-length(XDATA)
+s1<-tuples(ell=5,sdata=XDATA[[1]],Ncores=nc0)
+s2<-tuples(ell=5,sdata=XDATA[[2]],Ncores=nc0)
+st0<-intersect(s1,s2)
+for(i in 3:l0){
+  st0<-intersect(st0,tuples(ell=5,sdata=XDATA[[i]],Ncores=nc0))
+}
+```
 
 The  function ```edktuple``` can be used to invoke the ensemble dissimilarity. Here combining the dissimilarity matrices obtained with the different windows lengths is referred to as ensembling.  Here is an example of computing the ensemble dissimilarity using `ell=2` and `3`
 
  ```{r, echo = TRUE}
 rt0<-list()
-rt0[[1]]<-tuples(ell=2,Ncores=nc0)
-rt0[[2]]<-tuples(ell=3,Ncores=nc0)
+rt0[[1]]<-tuples(ell=2)
+rt0[[2]]<-tuples(ell=3)
 
 dis<-edktuple(sdata=XDATA,rtuples=rt0,Ncores=nc0,method="lktuple")
 hc<-hclust(as.dist(t(dis)), method = "average", members = NULL)
@@ -296,10 +314,10 @@ The result is presented in the following figure
  
 ### Reference: 
 Amiri, S., & Dinov, I. D. (2017). msktuple: An R Library for Alignment-Free Multiple Sequence k-Tuple Analysis. 
-Chemometrics and Intelligent Laboratory Systems. Accepted
+Chemometrics and Intelligent Laboratory Systems. Accepted.
 
 Amiri, S., \& Dinov, I. D. (2016). Comparison of genomic data via statistical distribution.
-Journal of Theoretical Biology, 407, 318-327 
+Journal of Theoretical Biology, 407, 318-327. 
 
 Brown, W. M., Prager, E. M., Wang, A., & Wilson, A. C. (1982). Mitochondrial DNA sequences of primates: tempo and mode of evolution. Journal of molecular evolution, 18(4), 225-239.
 

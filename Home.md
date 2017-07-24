@@ -1,5 +1,5 @@
 # msktuple: An Integrated R Library for Alignment-Free Multiple Sequence k-Tuple Analysis
-> msktuple Version 1, last 07/21/2017.
+> msktuple Version 1, last 07/24/2017.
 
 
 The traditional methods for comparing biological sequences are mostly based on an initial sequence alignment process, which fragments the data sequence to make it homologous to a reference (target) sequence using various string matching algorithms and specific cost functions. Several alignment-free sequence comparison methods have recently been introduced based on promoter frequency distance measures. Most sequence aligners consider only local mutations of the genome, which may not be suitable for measuring events and mutations that involve longer segments of genomic arrangements.  Furthermore, the aligning algorithms are very time-consuming for large-scale data. For these reasons, alignment-free dissimilarity measures are potentially more attractive. Sequences are often represented by word-count vectors, and subsequent statistical inference relies on similarity scores defined for such feature vectors.  
@@ -187,7 +187,7 @@ The function  ```tuples(ell)``` generates all possible combinations for a given 
 > tuples(ell=2)
 [1] "11" "21" "31" "41" "12" "22" "32" "42" "13" "23" "33" "43" "14" "24" "34" "44"
 ```
-To find all tuples of size ell in data set, 
+To find all tuples of size ell inside the data set, 
 
  ```{r, echo = TRUE}
 tuples(ell=2,sdata=XDATA) 
@@ -234,7 +234,7 @@ Also the relative frequency of a specific combination of nucleotides can be obta
 ```
 
 
-For large dataset and big ```ell```, the calculation is time-consuming, hence it is necessary to  run functions parallely.  To expedite the calculations, use multiple cores; the ```detectCores()`` function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
+For a large dataset and big ```ell```, the calculation is time-consuming, hence it is necessary to  run functions parallely.  To expedite the calculations, use multiple cores; the ```detectCores()```  function in  ```library(parallel)``` detects the number of CPU cores on the current host, see below.  
 
  ```{r, echo = TRUE}
 nc0<-detectCores() - 1

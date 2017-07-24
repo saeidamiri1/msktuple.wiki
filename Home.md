@@ -1,4 +1,4 @@
-# msktuple: An R Library for Alignment-Free Multiple Sequence k-Tuple Analysis
+# msktuple: An Integrated R Library for Alignment-Free Multiple Sequence k-Tuple Analysis
 > msktuple Version 1, last 07/21/2017.
 
 

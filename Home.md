@@ -83,7 +83,7 @@ This is referred to as the naive k-tuple.  We use  the (normalized) average freq
 
 
 
-Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part. Currently Amiri and Dinov (2016) study the Alighnment-Free in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple, see https://github.com/saeidamiri1/msktuple/blob/master/cmbp07172017.pdf. These dissimilarities are implemented in the ```msktuple ``` library, the remaining explains this library. 
+Xu and Hao (2009) considered the the paired correlation to calculate dissimilarity which is referred to as CV-Tree, it is discussed in numerical part. Currently Amiri and Dinov (2016) study the Alighnment-Free in terms of the empirical distribution of location of element of k-tuple and it referred to as dissimilarity via location based k-tuple, see https://github.com/saeidamiri1/msktuple/blob/master/cmbp.pdf. These dissimilarities are implemented in the ```msktuple ``` library, the remaining explains this library. 
  
 ## Install msktuple
 
